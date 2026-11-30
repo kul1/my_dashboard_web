@@ -1,2 +1,2 @@
-# Count the site as Go, the language of my_dashboard itself.
-*.html linguist-language=Go
+# GitHub language stats: count the Go preview server, not the page text.
+*.html linguist-detectable=false

@@ -19,3 +19,5 @@ cd my_dashboard_web
 git commit -am "site: <what changed>"
 git push    # live in about a minute
 ```
+
+Preview before pushing: `go run serve.go`, then open http://localhost:8000.
