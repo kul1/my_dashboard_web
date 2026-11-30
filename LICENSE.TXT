@@ -1,0 +1,4 @@
+Copyright (c) 2026 Prateep Kul. All rights reserved.
+
+The my_dashboard binaries in this repository may be downloaded and used free of charge.
+They may not be redistributed, modified, or reverse engineered without written permission.

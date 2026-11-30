@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>my_dashboard — Jira and pull requests on one terminal board</title>
+<meta name="description" content="my_dashboard is a macOS terminal board for your assigned Jira tickets and their GitHub pull requests.">
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1d1c1a; --muted: #5f5b53; --line: #e4e0d8; --card: #ffffff;
+    --accent: #c2410c; --code-bg: #f1eee8;
+    --open: #2563eb; --progress: #0891b2; --copilot: #7c3aed; --ci: #ca8a04; --approved: #16a34a; --done: #ea580c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141312; --fg: #ece9e3; --muted: #a29d93; --line: #2c2a27; --card: #1c1b19; --accent: #fb923c; --code-bg: #24221f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 56px 24px 72px; }
+  h1 { font-size: 40px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
+  h2 { font-size: 22px; margin: 48px 0 12px; }
+  p { margin: 0 0 14px; }
+  .lede { font-size: 20px; color: var(--muted); max-width: 640px; }
+  a { color: var(--accent); }
+  code, pre { font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 0 0 14px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 8px; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid var(--line); color: var(--fg); background: var(--card); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .board { margin: 36px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .row { display: grid; grid-template-columns: 90px 1fr 48px; gap: 12px; align-items: center; margin: 8px 0; font: 14px ui-monospace, Menlo, monospace; }
+  .bar { display: flex; height: 14px; border-radius: 3px; overflow: hidden; background: var(--line); }
+  .bar span { display: block; height: 100%; }
+  .pct { text-align: right; color: var(--muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  ul.features { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  ul.features li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  ul.features b { display: block; margin-bottom: 4px; }
+  ul.features span { color: var(--muted); font-size: 15px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>my_dashboard</h1>
+  <p class="lede">A macOS terminal board for the Jira tickets assigned to you and the GitHub pull requests behind them. Every ticket gets a coloured stage bar, so you see at a glance what is open, in review, blocked by CI, or landed.</p>
+
+  <div class="actions">
+    <a class="btn primary" href="https://github.com/kul1/my_dashboard_download/releases/latest">Download latest release</a>
+    <a class="btn" href="https://github.com/kul1/my_dashboard_web/issues/new">Report a bug or ask for a feature</a>
+  </div>
+
+  <div class="board" aria-label="Example board with stage bars">
+    <div class="row"><span>ABC-101</span><div class="bar"><span style="width:10%;background:var(--open)"></span><span style="width:20%;background:var(--progress)"></span><span style="width:15%;background:var(--copilot)"></span><span style="width:15%;background:var(--ci)"></span><span style="width:20%;background:var(--approved)"></span></div><span class="pct">80%</span></div>
+    <div class="row"><span>ABC-117</span><div class="bar"><span style="width:10%;background:var(--open)"></span><span style="width:20%;background:var(--progress)"></span><span style="width:15%;background:var(--copilot)"></span></div><span class="pct">45%</span></div>
+    <div class="row"><span>XYZ-42</span><div class="bar"><span style="width:100%;background:var(--done)"></span></div><span class="pct">100%</span></div>
+    <div class="row"><span>ABC-130</span><div class="bar"><span style="width:10%;background:var(--open)"></span></div><span class="pct">10%</span></div>
+    <div class="legend">
+      <span><i style="background:var(--open)"></i>Open</span>
+      <span><i style="background:var(--progress)"></i>In progress</span>
+      <span><i style="background:var(--copilot)"></i>Copilot review</span>
+      <span><i style="background:var(--ci)"></i>CI</span>
+      <span><i style="background:var(--approved)"></i>Approvals</span>
+      <span><i style="background:var(--done)"></i>Landed</span>
+    </div>
+  </div>
+
+  <h2>Features</h2>
+  <ul class="features">
+    <li><b>One board</b><span>Your assigned Jira tickets and their pull requests side by side, refreshed on a timer.</span></li>
+    <li><b>Stage bars</b><span>Open, progress, Copilot, CI, approvals, acceptance and done, stacked per ticket.</span></li>
+    <li><b>Click through</b><span>Click a ticket to open Jira. Click a PR to open the pull request on GitHub.</span></li>
+    <li><b>Reviews</b><span>A list of pull requests waiting on your review, with their latest comments.</span></li>
+    <li><b>Copilot prompts</b><span>Paste a saved review or fix prompt straight into the Copilot panel of a pull request.</span></li>
+    <li><b>Bug &amp; Feature reports</b><span>Write a report inside the app, attach a screenshot, and it is filed as a GitHub issue.</span></li>
+    <li><b>Meeting docs</b><span>Keep notes linked to tickets and pull requests, searchable with <code>/</code>.</span></li>
+    <li><b>Your settings</b><span>Jira address, repo and project keys live in <code>~/.ai/my_dashboard.json</code>, never in the app.</span></li>
+  </ul>
+
+  <h2>Install</h2>
+  <p>macOS on Apple Silicon or Intel. Run this in Terminal:</p>
+  <pre><code>curl -fsSL https://raw.githubusercontent.com/kul1/my_dashboard_download/main/install.sh | zsh</code></pre>
+  <p>Then start it:</p>
+  <pre><code>~/.ai/my_dashboard</code></pre>
+  <p>On first start it writes <code>~/.ai/my_dashboard.json</code>. Set <code>jira_base_url</code> and <code>github_repo</code> there, and put your Jira token in the environment variable named by <code>jira_token_env</code> (default <code>JIRA_TOKEN</code>). The <a href="https://cli.github.com">GitHub CLI</a> (<code>gh</code>) must be logged in for pull request data.</p>
+
+  <h2>Releases</h2>
+  <table>
+    <tr><th>Release</th><td>Tested builds. The download button and the install command always give the latest Release.</td></tr>
+    <tr><th>Pre-release</th><td>Test builds for the author. They are listed on the <a href="https://github.com/kul1/my_dashboard_download/releases">releases page</a> but are not offered by default.</td></tr>
+  </table>
+
+  <h2>Report a bug or ask for a feature</h2>
+  <p>Use <b>Bug &amp; Feature request report</b> inside the app, or open an issue at <a href="https://github.com/kul1/my_dashboard_web/issues">github.com/kul1/my_dashboard_web/issues</a>. Please leave out tokens, passwords and private company data.</p>
+
+  <footer>my_dashboard by Prateep Kul. All rights reserved. The source code is not public; this site and the download repository hold no source.</footer>
+</main>
+</body>
+</html>
