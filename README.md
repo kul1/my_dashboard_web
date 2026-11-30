@@ -3,7 +3,7 @@
 A macOS terminal board for your assigned Jira tickets and their GitHub pull requests.
 
 🌐 **Website:** https://kul1.github.io/my_dashboard_web
-📦 **Download:** https://github.com/kul1/my_dashboard_download/releases/latest
+📦 **Download:** coming soon
 🐞 **Bugs and feature requests:** https://github.com/kul1/my_dashboard_web/issues
 
 Source code is not included. All rights reserved.

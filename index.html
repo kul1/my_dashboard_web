@@ -27,6 +27,8 @@
   .actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 8px; }
   .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid var(--line); color: var(--fg); background: var(--card); }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.soon { opacity: .6; cursor: default; }
+  .notice { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 16px; margin: 0 0 14px; }
   .board { margin: 36px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
   .row { display: grid; grid-template-columns: 90px 1fr 48px; gap: 12px; align-items: center; margin: 8px 0; font: 14px ui-monospace, Menlo, monospace; }
   .bar { display: flex; height: 14px; border-radius: 3px; overflow: hidden; background: var(--line); }
@@ -49,7 +51,7 @@
   <p class="lede">A macOS terminal board for the Jira tickets assigned to you and the GitHub pull requests behind them. Every ticket gets a coloured stage bar, so you see at a glance what is open, in review, blocked by CI, or landed.</p>
 
   <div class="actions">
-    <a class="btn primary" href="https://github.com/kul1/my_dashboard_download/releases/latest">Download latest release</a>
+    <span class="btn primary soon" aria-disabled="true">Download: coming soon</span>
     <a class="btn" href="https://github.com/kul1/my_dashboard_web/issues/new">Report a bug or ask for a feature</a>
   </div>
 
@@ -80,18 +82,9 @@
     <li><b>Your settings</b><span>Jira address, repo and project keys live in <code>~/.ai/my_dashboard.json</code>, never in the app.</span></li>
   </ul>
 
-  <h2>Install</h2>
-  <p>macOS on Apple Silicon or Intel. Run this in Terminal:</p>
-  <pre><code>curl -fsSL https://raw.githubusercontent.com/kul1/my_dashboard_download/main/install.sh | zsh</code></pre>
-  <p>Then start it:</p>
-  <pre><code>~/.ai/my_dashboard</code></pre>
-  <p>On first start it writes <code>~/.ai/my_dashboard.json</code>. Set <code>jira_base_url</code> and <code>github_repo</code> there, and put your Jira token in the environment variable named by <code>jira_token_env</code> (default <code>JIRA_TOKEN</code>). The <a href="https://cli.github.com">GitHub CLI</a> (<code>gh</code>) must be logged in for pull request data.</p>
-
-  <h2>Releases</h2>
-  <table>
-    <tr><th>Release</th><td>Tested builds. The download button and the install command always give the latest Release.</td></tr>
-    <tr><th>Pre-release</th><td>Test builds for the author. They are listed on the <a href="https://github.com/kul1/my_dashboard_download/releases">releases page</a> but are not offered by default.</td></tr>
-  </table>
+  <h2>Download</h2>
+  <p class="notice"><b>Coming soon.</b> my_dashboard is not open for download yet. This page will have the download link and install steps when it is ready.</p>
+  <p>It will run on macOS, Apple Silicon or Intel. Your Jira address, repo and project keys stay in <code>~/.ai/my_dashboard.json</code> on your own Mac.</p>
 
   <h2>Report a bug or ask for a feature</h2>
   <p>Use <b>Bug &amp; Feature request report</b> inside the app, or open an issue at <a href="https://github.com/kul1/my_dashboard_web/issues">github.com/kul1/my_dashboard_web/issues</a>. Please leave out tokens, passwords and private company data.</p>
